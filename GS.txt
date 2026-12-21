@@ -1,0 +1,81 @@
+function doGet(e) {
+  try {
+    const action = e.parameter.action;
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    // 1. ดึงข้อมูลทั้งหมดเพื่อส่งกลับ (Bundle)
+    if (action === 'getSheetBundle') {
+      const dataSheet = ss.getSheetByName('data');
+      const adviceSheet = ss.getSheetByName('risk_advice');
+      const rawData = dataSheet.getDataRange().getValues();
+      const adviceRows = adviceSheet.getDataRange().getValues();
+
+      const riskMap = {};
+      adviceRows.slice(1).forEach(row => {
+        if (row[0]) {
+          riskMap[String(row[0]).trim().toUpperCase()] = row[1];
+        }
+      });
+
+      return sendJson({
+        success: true,
+        rawData: rawData.slice(1),
+        riskMap: riskMap
+      });
+    }
+
+    // 2. ตรวจสอบการ Login
+    if (action === 'checkLogin') {
+      const user = e.parameter.username;
+      const pass = e.parameter.password;
+      const userSheet = ss.getSheetByName('users');
+      const userData = userSheet.getDataRange().getValues();
+
+      const found = userData.slice(1).find(row =>
+        String(row[3]).trim() === String(user).trim() &&
+        String(row[4]).trim() === String(pass).trim()
+      );
+
+      if (found) {
+        return sendJson({
+          success: true,
+          name: found[1],
+          school: found[5],
+          level: found[6],
+          room: found[7]
+        });
+      } else {
+        return sendJson({ success: false, message: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง' });
+      }
+    }
+
+    // 3. บันทึกการแจ้งผู้ปกครอง (Mark Notify)
+    if (action === 'markNotify') {
+      const rowId = e.parameter.rowId;
+      const dataSheet = ss.getSheetByName('data');
+      const values = dataSheet.getDataRange().getValues();
+      const lastCol = dataSheet.getLastColumn();
+
+      for (let i = 1; i < values.length; i++) {
+        // ค้นหาแถวที่มี ID (คอลัมน์แรก) ตรงกับที่ส่งมา
+        if (String(values[i][0]) === String(rowId)) {
+          // บันทึก "Y" ลงในคอลัมน์สุดท้ายของแถวนั้น
+          dataSheet.getRange(i + 1, lastCol).setValue("Y");
+          return sendJson({ success: true });
+        }
+      }
+      return sendJson({ success: false, message: 'ไม่พบ ID: ' + rowId });
+    }
+
+    return sendJson({ success: false, message: 'Invalid Action' });
+
+  } catch (error) {
+    return sendJson({ success: false, message: error.toString() });
+  }
+}
+
+// ฟังก์ชันส่ง JSON (แยกออกมาอยู่ด้านนอก)
+function sendJson(data) {
+  return ContentService.createTextOutput(JSON.stringify(data))
+    .setMimeType(ContentService.MimeType.JSON);
+}
