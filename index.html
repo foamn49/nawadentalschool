@@ -530,6 +530,50 @@ function toggleCheckAll(isCheck) {
   }
 </style>
 
+/* บังคับให้กล่องแม่ของวัน-เวลาและ QR ตัดขึ้นบรรทัดใหม่ได้ */
+.hours-section,
+.hours-section > .d-flex,
+.hours-qr-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+/* ดันแถว QR ลงมาอยู่ด้านล่างเต็มความกว้าง และแยกซ้าย-ขวา */
+.hours-qr-bottom {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: stretch !important;
+  padding: 0 36px !important;
+  margin-top: 10px !important;
+}
+
+@media print {
+  .hours-section,
+  .hours-section > .d-flex,
+  .hours-qr-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .hours-qr-bottom {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 0 44px !important;
+    margin-top: 8px !important;
+  }
+
+  .hours-qr-card img {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
 <div class="p-4 rounded-4 border-start border-5 border-${risk == 'GREEN'?'success':risk=='YELLOW'?'warning':'danger'} bg-white shadow-sm">
   <div>
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 hours-qr-row">
