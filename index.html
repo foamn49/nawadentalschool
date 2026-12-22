@@ -429,6 +429,90 @@ function toggleCheckAll(isCheck) {
   <p class="mb-0" style="white-space: pre-wrap;">${riskMap[risk]}</p>
 </div>
 
+/* จัดระยะห่างบนหน้าจอปกติ */
+.hours-qr-bottom {
+  gap: 80px; /* เว้นระยะห่างระหว่าง 2 QR กว้าง 80px กันสแกนโดนกัน */
+  flex-wrap: wrap;
+}
+
+.hours-qr-card {
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  min-width: 130px;
+}
+
+.hours-qr-card img {
+  width: 105px;
+  height: 105px;
+  display: block;
+  margin: 0 auto;
+  background: #fff;
+}
+
+.hours-qr-card .qr-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 6px;
+}
+
+/* กฎเฉพาะตอนสั่งพิมพ์ (A4 หน้าเดียว) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  body {
+    font-size: 11.5px !important;
+    line-height: 1.3 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ซ่อนปุ่ม */
+  button, .btn, .no-print {
+    display: none !important;
+  }
+
+  /* ลดช่องว่างของการ์ดด้านบนทั้งหมด เพื่อให้ด้านล่างมีพื้นที่เหลือพอ */
+  .card, .border, .p-3, .p-4, .mt-3, .mt-4, .mb-3, .mb-4 {
+    padding: 8px 10px !important;
+    margin-top: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* ป้องกันไม่ให้กล่องวัน-เวลาและ QR ถูกตัดขาดครึ่งไปหน้า 2 */
+  .hours-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    padding: 8px 12px !important;
+  }
+
+  /* ปรับระยะห่างและขนาดรูปตอนพิมพ์ให้พอดีหน้าเดียว */
+  .hours-qr-bottom {
+    gap: 70px !important;
+    margin-top: 8px !important;
+  }
+
+  .hours-qr-card {
+    padding: 6px 10px !important;
+    min-width: 100px !important;
+  }
+
+  .hours-qr-card img {
+    width: 82px !important;
+    height: 82px !important;
+  }
+
+  .hours-qr-card .qr-label {
+    font-size: 11px !important;
+    margin-top: 4px !important;
+  }
+}
+
 <div class="p-4 rounded-4 border-start border-5 border-${risk == 'GREEN'?'success':risk=='YELLOW'?'warning':'danger'} bg-white shadow-sm">
   <div>
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 hours-qr-row">
@@ -441,19 +525,24 @@ function toggleCheckAll(isCheck) {
       <p class="mb-0" style="white-space: pre-wrap;">(ติดต่อสอบถามห้องฟันโรงพยาบาลนาหว้า 042-597-021 ต่อ 130)</p>
   </div>
 
-  <div class="d-flex align-items-stretch hours-qr-group" style="gap: 28px;">
-  <!-- QR 1: นัดหมาย -->
-  <div class="text-center hours-qr-box" style="padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; min-width: 124px;">
-    <img src="qrcode.png" alt="QR Code ติดต่อนัดหมาย" style="width: 104px; height: 104px; display: block; margin: 0 auto; background: #fff;">
-    <div style="font-size: 12px; font-weight: 600; color: #334155; margin-top: 6px;">ติดต่อ / นัดหมาย</div>
-  </div>
+ <!-- แถว QR Code 2 อัน ด้านล่าง (เว้นระยะห่าง) -->
+  <div class="d-flex justify-content-center align-items-stretch hours-qr-bottom mt-3">
+    
+    <!-- QR 1: นัดหมาย -->
+    <div class="text-center hours-qr-card">
+      <img src="QR - Appointment.png" alt="QR Code ติดต่อนัดหมาย">
+      <div class="qr-label">สแกนติดต่อ / นัดหมาย</div>
+    </div>
 
-  <!-- QR 2: หมอพร้อม -->
-  <div class="text-center hours-qr-box" style="padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; min-width: 124px;">
-    <img src="QR-MohPromt.png" alt="QR Code MohPromt" style="width: 104px; height: 104px; display: block; margin: 0 auto; background: #fff;">
-    <div style="font-size: 12px; font-weight: 600; color: #0f766e; margin-top: 6px;">แอปหมอพร้อม</div>
+    <!-- QR 2: หมอพร้อม -->
+    <div class="text-center hours-qr-card">
+      <img src="QR - หมอพร้อม.png" alt="QR Code หมอพร้อม">
+      <div class="qr-label text-success">สแกนแอปหมอพร้อม</div>
+    </div>
+
   </div>
 </div>
+
       `;
       showSection('printSection');
     }
