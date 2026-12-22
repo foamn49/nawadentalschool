@@ -430,7 +430,7 @@ function toggleCheckAll(isCheck) {
 </div>
 
 <style>
-  /* บังคับให้กล่องแม่ของวัน-เวลาและ QR ตัดขึ้นบรรทัดใหม่ได้ */
+/* บังคับให้กล่องแม่ของวัน-เวลาและ QR ตัดขึ้นบรรทัดใหม่ได้ */
 .hours-section,
 .hours-section > .d-flex,
 .hours-qr-row {
@@ -439,7 +439,17 @@ function toggleCheckAll(isCheck) {
   align-items: stretch !important;
 }
 
-/* ดันแถว QR ลงมาอยู่ด้านล่างเต็มความกว้าง และแยกซ้าย-ขวา */
+/* ขยายตัวหนังสือในกล่องวัน-เวลาบนหน้าจอ */
+.hours-section h5 {
+  font-size: 18px !important;
+}
+
+.hours-section p {
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* ดันแถว QR ลงมาด้านล่างเต็มความกว้าง และแยกซ้าย-ขวา */
 .hours-qr-bottom {
   flex: 0 0 100% !important;
   width: 100% !important;
@@ -447,8 +457,24 @@ function toggleCheckAll(isCheck) {
   flex-direction: row !important;
   justify-content: space-between !important;
   align-items: stretch !important;
+  gap: 36px !important;
   padding: 0 36px !important;
-  margin-top: 10px !important;
+  margin-top: 12px !important;
+}
+
+.hours-qr-card {
+  padding: 10px 14px !important;
+  min-width: 128px !important;
+}
+
+.hours-qr-card img {
+  width: 92px !important;
+  height: 92px !important;
+}
+
+.hours-qr-card .qr-label {
+  font-size: 13px !important;
+  margin-top: 6px !important;
 }
 
 @media print {
@@ -460,80 +486,40 @@ function toggleCheckAll(isCheck) {
     align-items: stretch !important;
   }
 
+  /* ขยายตัวหนังสือเฉพาะกล่องวัน-เวลาตอนพิมพ์ให้พอดีหน้า A4 */
+  .hours-section h5 {
+    font-size: 14px !important;
+  }
+
+  .hours-section p {
+    font-size: 11.5px !important;
+    line-height: 1.35 !important;
+  }
+
   .hours-qr-bottom {
     flex: 0 0 100% !important;
     width: 100% !important;
     justify-content: space-between !important;
-    padding: 0 44px !important;
+    gap: 32px !important;
+    padding: 0 40px !important;
     margin-top: 8px !important;
   }
 
+  .hours-qr-card {
+    padding: 6px 10px !important;
+    min-width: 104px !important;
+  }
+
   .hours-qr-card img {
-    width: 56px !important;
-    height: 56px !important;
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  .hours-qr-card .qr-label {
+    font-size: 11px !important;
+    margin-top: 4px !important;
   }
 }
-
-  @media print {
-    @page {
-      size: A4 portrait;
-      margin: 8mm;
-    }
-
-    body {
-      font-size: 11.5px !important;
-      line-height: 1.3 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    button,
-    .btn,
-    .no-print {
-      display: none !important;
-    }
-
-    .card,
-    .border,
-    .p-3,
-    .p-4,
-    .mt-3,
-    .mt-4,
-    .mb-3,
-    .mb-4 {
-      padding: 8px 10px !important;
-      margin-top: 6px !important;
-      margin-bottom: 6px !important;
-    }
-
-    .hours-section {
-      break-inside: avoid;
-      page-break-inside: avoid;
-      padding: 8px 12px !important;
-    }
-
-    .hours-qr-bottom {
-      justify-content: space-between !important; /* บังคับแยกซ้าย-ขวาตอนพิมพ์ */
-      padding: 0 40px !important;
-      margin-top: 10px !important;
-    }
-
-    .hours-qr-card {
-      padding: 8px 12px !important;
-      min-width: 96px !important;
-    }
-
-    .hours-qr-card img {
-      width: 60px !important;
-      height: 60px !important;
-      padding: 3px !important;
-    }
-
-    .hours-qr-card .qr-label {
-      font-size: 10px !important;
-      margin-top: 2px !important;
-    }
-  }
 </style>
 
 <div class="p-4 rounded-4 border-start border-5 border-${risk == 'GREEN'?'success':risk=='YELLOW'?'warning':'danger'} bg-white shadow-sm">
