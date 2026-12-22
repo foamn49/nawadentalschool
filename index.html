@@ -436,35 +436,36 @@ function toggleCheckAll(isCheck) {
 
   .hours-qr-bottom {
     display: flex;
-    justify-content: center;
+    justify-content: space-between; /* ดัน QR ซ้าย-ขวาไปคนละมุม ห่างกันสูงสุด */
     align-items: stretch;
-    gap: 64px;
-    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 32px; /* เว้นขอบซ้าย-ขวาไม่ให้ชิดขอบกล่องเกินไป */
     margin-top: 12px;
   }
 
   .hours-qr-card {
-    padding: 8px 10px;
-    border: 1px solid #cbd5e1;
+    padding: 10px 14px; /* เพิ่มพื้นที่สีขาวรอบ QR (Quiet Zone) */
+    border: 1.5px solid #cbd5e1;
     border-radius: 8px;
     background: #ffffff;
-    min-width: 102px;
+    min-width: 110px;
     text-align: center;
   }
 
   .hours-qr-card img {
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
     display: block;
-    margin: 0 auto;
-    background: #fff;
+    margin: 0 auto 6px auto;
+    padding: 4px; /* ขอบขาวกันเส้นกรอบกวนการสแกน */
+    background: #ffffff;
   }
 
   .hours-qr-card .qr-label {
     font-size: 11px;
     font-weight: 600;
     color: #334155;
-    margin-top: 4px;
+    margin-top: 2px;
   }
 
   @media print {
@@ -506,23 +507,25 @@ function toggleCheckAll(isCheck) {
     }
 
     .hours-qr-bottom {
-      gap: 56px !important;
-      margin-top: 8px !important;
+      justify-content: space-between !important; /* บังคับแยกซ้าย-ขวาตอนพิมพ์ */
+      padding: 0 40px !important;
+      margin-top: 10px !important;
     }
 
     .hours-qr-card {
-      padding: 5px 8px !important;
-      min-width: 84px !important;
+      padding: 8px 12px !important;
+      min-width: 96px !important;
     }
 
     .hours-qr-card img {
-      width: 64px !important;
-      height: 64px !important;
+      width: 60px !important;
+      height: 60px !important;
+      padding: 3px !important;
     }
 
     .hours-qr-card .qr-label {
       font-size: 10px !important;
-      margin-top: 3px !important;
+      margin-top: 2px !important;
     }
   }
 </style>
